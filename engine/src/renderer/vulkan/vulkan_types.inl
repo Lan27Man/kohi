@@ -96,11 +96,6 @@ struct vulkan_context;
 typedef struct vulkan_buffer
 {
     /**
-     * @brief The total size of the buffer.
-    */
-    u64 total_size;
-
-    /**
      * @brief The handle to the internal buffer.
     */
     VkBuffer handle;
@@ -134,26 +129,6 @@ typedef struct vulkan_buffer
      * @brief The property flags for the memory used by the buffer.
     */
     u32 memory_property_flags;
-
-    /**
-     * @brief The amount of memory required for the freelist.
-    */
-    u64 freelist_memory_requirement;
-
-    /**
-     * @brief The memory block used by the internal freelist.
-    */
-    void* freelist_block;
-
-    /**
-     * @brief A freelist to track allocations.
-    */
-    freelist buffer_freelist;
-
-    /**
-     * @brief Indicates if the buffer has a freelist or not.
-    */
-    b8 has_freelist;
 } vulkan_buffer;
 
 /**
@@ -770,7 +745,7 @@ typedef struct vulkan_shader
     /**
      * @brief The uniform buffer used by this shader.
     */
-    vulkan_buffer uniform_buffer;
+    renderbuffer uniform_buffer;
 
     /**
      * @brief The pipeline associated with this shader.
@@ -895,12 +870,12 @@ typedef struct vulkan_context
     /**
      * @brief The object vertex buffer, used to hold geometry vertices.
     */
-    vulkan_buffer object_vertex_buffer;
+    renderbuffer object_vertex_buffer;
 
     /**
      * @brief The object index buffer, used to hold geometry indices.
     */
-    vulkan_buffer object_index_buffer;
+    renderbuffer object_index_buffer;
 
     /**
      * @brief The graphics command buffers, one per frame.

@@ -349,3 +349,123 @@ u8 vulkan_renderer_window_attachment_index_get();
  * @returns true if the Vulkan renderer is multithreaded; otherwise false.
 */
 b8 vulkan_renderer_is_multithreaded();
+
+/**
+ * @brief Creates and assigns the renderer backend-specific buffer.
+ * 
+ * @param buffer A pointer to create the internal buffer for.
+ * @returns true on success; otherwise false.
+*/
+b8 vulkan_buffer_create_internal(renderbuffer* buffer);
+
+/**
+ * @brief Destroys the given buffer.
+ * 
+ * @param buffer A pointer to the buffer to be destroyed.
+*/
+void vulkan_buffer_destroy_internal(renderbuffer* buffer);
+
+/**
+ * @brief Resizes the given buffer to new_total_size. new_total_size must be
+ * greater than the current buffer size. Data from the old internal buffer is
+ * copied over.
+ * 
+ * @param buffer A pointer to the buffer to be resized.
+ * @param new_total_size The new size in bytes. Must be larger than the current size.
+ * @returns true on success; otherwise false.
+*/
+b8 vulkan_buffer_resize(renderbuffer* buffer, u64 new_total_size);
+
+/**
+ * @brief Binds the given buffer at the provided offset.
+ * 
+ * @param buffer A pointer to the buffer to bind.
+ * @param offset The offset in bytes from the beginning of the buffer.
+ * @returns true on success; otherwise false.
+*/
+b8 vulkan_buffer_bind(renderbuffer* buffer, u64 offset);
+
+/**
+ * @brief Unbinds the given buffer.
+ * 
+ * @param buffer A pointer to the buffer to be unbound.
+ * @returns true on success; otherwise false.
+*/
+b8 vulkan_buffer_unbind(renderbuffer* buffer);
+
+/**
+ * @brief Maps memory from the given buffer in the provided range to a block of memory and returns it.
+ * This memory should be considered invalid once unmapped.
+ * 
+ * @param buffer A pointer to the buffer to map.
+ * @param offset The number of bytes from the beginning of the buffer to map.
+ * @param size The amount of memory in the buffer to map.
+ * @returns A mapped block of memory. Freed and invalid once unmapped.
+*/
+void* vulkan_buffer_map_memory(renderbuffer* buffer, u64 offset, u64 size);
+
+/**
+ * @brief Unmaps memory from the given buffer in the provided range to a block of memory.
+ * This memory should be considered invalid once unmapped.
+ * 
+ * @param buffer A pointer to the buffer to unmap.
+ * @param offset The number of bytes from the beginning of the buffer to unmap.
+ * @param size The amount of memory in the buffer to unmap.
+*/
+void vulkan_buffer_unmap_memory(renderbuffer* buffer, u64 offset, u64 size);
+
+/**
+ * @brief Flushes buffer memory at the given range. Should be done after a write.
+ * 
+ * @param buffer A pointer to the buffer to flush.
+ * @param offset The number of bytes from the beginning of the buffer to flush.
+ * @param size The amount of memory in the buffer to flush.
+ * @returns true on success; otherwise false.
+*/
+b8 vulkan_buffer_flush(renderbuffer* buffer, u64 offset, u64 size);
+
+/**
+ * @brief Reads memory from the provided buffer at the given range to the output variable.
+ * 
+ * @param buffer A pointer to the buffer to read from.
+ * @param offset The number of bytes from the beginning of the buffer to read.
+ * @param size The amount of memory in the buffer to read.
+ * @param out_memory A pointer to a block of memory to read to. Must be of appropriate size.
+ * @returns true on success; otherwise false.
+*/
+b8 vulkan_buffer_read(renderbuffer* buffer, u64 offset, u64 size, void** out_memory);
+
+/**
+ * @brief Loads provided data into the specified range of the given buffer.
+ * 
+ * @param buffer A pointer to the buffer to load data into.
+ * @param offset The offset in bytes from the beginning of the buffer.
+ * @param size The size of the data in bytes to be loaded.
+ * @param data The data to be loaded.
+ * @returns true on success; otherwise false.
+*/
+b8 vulkan_buffer_load_range(renderbuffer* buffer, u64 offset, u64 size, const void* data);
+
+/**
+ * @brief Copies data in the specified range from the source to the destination buffer.
+ * 
+ * @param source A pointer to the source buffer to copy data from.
+ * @param source_offset The offset in bytes from the beginning of the source buffer.
+ * @param dest A pointer to the destination buffer to copy data to.
+ * @param dest_offset The offset in bytes from the beginning of the destination buffer.
+ * @param size The size of the data in bytes to be copied.
+ * @returns true on success; otherwise false.
+*/
+b8 vulkan_buffer_copy_range(renderbuffer* source, u64 source_offset, renderbuffer* dest, u64 dest_offset, u64 size);
+
+/**
+ * @brief Attempts to draw the contents of the provided buffer at the given offset
+ * and element count. Only meant for use with vertex and index buffers.
+ * 
+ * @param buffer A pointer to the buffer to be drawn.
+ * @param offset The offset in bytes from the beginning of the buffer.
+ * @param element_count The number of elements to be drawn.
+ * @param bind_only Only binds the buffer, but does not call draw.
+ * @returns true on success; otherwise false.
+*/
+b8 vulkan_buffer_draw(renderbuffer* buffer, u64 offset, u32 element_count, b8 bind_only);
