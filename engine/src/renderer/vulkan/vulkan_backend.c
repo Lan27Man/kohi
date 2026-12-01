@@ -772,7 +772,7 @@ b8 vulkan_renderer_begin_frame(renderer_backend* backend, f32 delta_time)
     }
 
     // Wait for the execution of the current frame to complete. The fence being free will allow this one to move on.
-    VkResult result = vkWaitForFences(context.device.logical_device, 1, &context.in_flight_fences[context.current_frame], true, 0xffffffffffffffffu);
+    VkResult result = vkWaitForFences(context.device.logical_device, 1, &context.in_flight_fences[context.current_frame], true, __UINT64_MAX__);
 
     if (!vulkan_result_is_success(result))
     {
@@ -785,7 +785,7 @@ b8 vulkan_renderer_begin_frame(renderer_backend* backend, f32 delta_time)
     if (!vulkan_swapchain_acquire_next_image_index(
         &context,
         &context.swapchain,
-        0xffffffffffffffffu,
+        __UINT64_MAX__,
         context.image_available_semaphores[context.current_frame],
         0,
         &context.image_index
@@ -831,7 +831,7 @@ b8 vulkan_renderer_end_frame(renderer_backend* backend, f32 delta_time)
     // Make sure the previous frame is not using this image (i.e. its fence is being waited on).
     if (context.images_in_flight[context.image_index] != VK_NULL_HANDLE)
     {
-        VkResult result = vkWaitForFences(context.device.logical_device, 1, &context.images_in_flight[context.image_index], true, 0xffffffffffffffffu);
+        VkResult result = vkWaitForFences(context.device.logical_device, 1, &context.images_in_flight[context.image_index], true, __UINT64_MAX__);
 
         if (!vulkan_result_is_success(result))
         {

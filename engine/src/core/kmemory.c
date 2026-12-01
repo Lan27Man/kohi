@@ -1,8 +1,9 @@
 #include "kmemory.h"
 
-#include "core/logger.h"
-#include "core/kstring.h"
-#include "core/kmutex.h"
+#include "logger.h"
+#include "kstring.h"
+#include "kmutex.h"
+
 #include "platform/platform.h"
 #include "memory/dynamic_allocator.h"
 
@@ -42,6 +43,8 @@ static const char* memory_tag_strings[MEMORY_TAG_MAX_TAGS] =
     "DIRECT3D         ",
     "OPENGL           ",
     "GPU_LOCAL        ",
+    "BITMAP_FONT      ",
+    "SYSTEM_FONT      "
 };
 
 typedef struct memory_system_state

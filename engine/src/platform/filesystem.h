@@ -14,6 +14,23 @@
 #include "defines.h"
 
 /**
+ * @brief If func returns false, closes the provided file handle and logs an error.
+ * Also returns false, so the calling function must return a boolean. Calling file
+ * must #include "core/logger.h".
+ * 
+ * @param func The function whose result is a boolean.
+ * @param handle The file handle to be closed on a false function result.
+ * @returns false if the provided function fails.
+*/
+#define CLOSE_IF_FAILED(func, handle)       \
+    if (!func)                              \
+    {                                       \
+        KERROR("File operation failed!");   \
+        filesystem_close(handle);           \
+        return false;                       \
+    }
+
+/**
  * @brief Holds a handle to a file.
 */
 typedef struct file_handle
