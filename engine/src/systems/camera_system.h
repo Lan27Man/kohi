@@ -1,5 +1,5 @@
 /**
- * @file camera.h
+ * @file camera_system.h
  * @author Travis Vroman (travis@kohiengine.com)
  * @brief The camera system is responsible for managing cameras throughout the engine.
  * @version 1.0

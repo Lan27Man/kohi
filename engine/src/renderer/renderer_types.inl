@@ -24,6 +24,7 @@
 struct shader;
 struct shader_uniform;
 struct render_view_packet;
+struct ui_text;
 
 typedef enum renderer_backend_type
 {
@@ -998,6 +999,15 @@ typedef struct mesh_packet_data
     u32 mesh_count;
     mesh** meshes;
 } mesh_packet_data;
+
+typedef struct ui_packet_data
+{
+    mesh_packet_data mesh_data;
+
+    // TODO: Temporary.
+    u32 text_count;
+    struct ui_text** texts;
+} ui_packet_data;
 
 typedef struct skybox_packet_data
 {
