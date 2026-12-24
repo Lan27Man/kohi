@@ -98,6 +98,7 @@ typedef struct application_state
 
     mesh ui_meshes[10];
     ui_text test_text;
+    ui_text test_sys_text;
 
     // TODO: End Temporary.
 } application_state;
@@ -432,8 +433,13 @@ b8 application_create(game* game_inst)
     bmp_font_config.size = 21;
     font_sys_config.bitmap_font_configs = &bmp_font_config;
 
-    font_sys_config.default_system_font_count = 0;
-    font_sys_config.system_font_configs = 0;
+    system_font_config sys_font_config;
+    sys_font_config.default_size = 20;
+    sys_font_config.name = "Noto Sans";
+    sys_font_config.resource_name = "NotoSansCJK";
+    
+    font_sys_config.default_system_font_count = 1;
+    font_sys_config.system_font_configs = &sys_font_config;
     font_sys_config.max_bitmap_font_count = 101;
     font_sys_config.max_system_font_count = 101;
 
@@ -543,6 +549,14 @@ b8 application_create(game* game_inst)
     }
 
     ui_text_set_position(&app_state->test_text, vec3_create(50, 100, 0));
+
+    if (!ui_text_create(UI_TEXT_TYPE_SYSTEM, "Noto Sans CJK JP", 31, "Some system text 123, \n\tyo!\n\n\tこんにちは 한", &app_state->test_sys_text))
+    {
+        KERROR("Failed to load basic ui system text!");
+        return false;
+    }
+
+    ui_text_set_position(&app_state->test_sys_text, vec3_create(50, 200, 0));
 
     // Skybox.
     texture_map* cube_map = &app_state->sky_box.cubemap;
@@ -869,10 +883,11 @@ b8 application_run()
 
             ui_packet.mesh_data.mesh_count = ui_mesh_count;
             ui_packet.mesh_data.meshes = ui_meshes;
-            ui_packet.text_count = 1;
+            ui_packet.text_count = 2;
 
-            ui_text* texts[1];
+            ui_text* texts[2];
             texts[0] = &app_state->test_text;
+            texts[1] = &app_state->test_sys_text;
 
             ui_packet.texts = texts;
 
@@ -937,6 +952,7 @@ b8 application_run()
 
     // Destroy ui texts.
     ui_text_destroy(&app_state->test_text);
+    ui_text_destroy(&app_state->test_sys_text);
 
     // TODO: End Temporary.
 
