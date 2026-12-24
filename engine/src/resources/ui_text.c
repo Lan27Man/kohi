@@ -203,7 +203,7 @@ void regenerate_geometry(ui_text* text)
     // Resize the vertex buffer, but only if larger.
     if (vertex_buffer_size > text->vertex_buffer.total_size)
     {
-        if (renderer_renderbuffer_resize(&text->vertex_buffer, vertex_buffer_size))
+        if (!renderer_renderbuffer_resize(&text->vertex_buffer, vertex_buffer_size))
         {
             KERROR("regenerate_geometry() for ui text failed to resize vertex renderbuffer!");
             return;
@@ -213,7 +213,7 @@ void regenerate_geometry(ui_text* text)
     // Resize the index buffer, but only if larger.
     if (index_buffer_size > text->index_buffer.total_size)
     {
-        if (renderer_renderbuffer_resize(&text->index_buffer, index_buffer_size))
+        if (!renderer_renderbuffer_resize(&text->index_buffer, index_buffer_size))
         {
             KERROR("regenerate_geometry() for ui text failed to resize index renderbuffer!");
             return;
