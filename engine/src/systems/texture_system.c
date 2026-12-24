@@ -318,6 +318,17 @@ b8 texture_system_resize(texture* texture, u32 width, u32 height, b8 regenerate_
     return false;
 }
 
+b8 texture_system_write_data(texture* texture, u32 offset, u32 size, void* data)
+{
+    if (texture)
+    {
+        renderer_texture_write_data(texture, offset, size, data);
+        return true;
+    }
+
+    return false;
+}
+
 texture* texture_system_get_default_texture()
 {
     RETURN_TEXTURE_PTR_OR_NULL(state_ptr->default_texture, "texture_system_get_default_texture()");
